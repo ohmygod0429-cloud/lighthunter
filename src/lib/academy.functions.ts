@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import {
-  TEACHER_PHOTO_BUCKET, courseSchema, registrationSchema, reviewSchema, teacherPhotoSchema, teacherSchema,
+  TEACHER_PHOTO_BUCKET, PUBLIC_TEACHER_FIELDS, courseSchema, registrationSchema, reviewSchema, teacherPhotoSchema, teacherSchema,
 } from "./academy";
 
 async function admin() {
@@ -53,7 +53,7 @@ export const submitTeacher = createServerFn({ method: "POST" })
 export const getAcademyPublic = createServerFn({ method: "GET" }).handler(async () => {
   const sb = await admin();
   const [t, c, r] = await Promise.all([
-    sb.from("teachers").select("id,name,title,category,summary,experience,regions,photo_path,gallery_paths").eq("is_published", true).order("created_at"),
+    sb.from("teachers").select(PUBLIC_TEACHER_FIELDS).eq("is_published", true).order("created_at"),
     sb.from("courses").select("id,teacher_id,name,description,region,course_date,start_time,end_time,location,map_url,capacity").eq("is_published", true).order("course_date").order("start_time"),
     sb.from("teacher_reviews").select("id,teacher_id,course_id,nickname,content,created_at").eq("is_published", true).order("created_at", { ascending: false }),
   ]);

@@ -26,6 +26,7 @@ export type Database = {
           note: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           attended?: boolean
           course_id: string
@@ -74,6 +75,7 @@ export type Database = {
           start_time: string
           teacher_id: string | null
         }
+        ComputedFields: never
         Insert: {
           capacity?: number
           course_date: string
@@ -122,6 +124,7 @@ export type Database = {
           poll_id: string
           start_time: string
         }
+        ComputedFields: never
         Insert: {
           end_time?: string
           id?: string
@@ -156,6 +159,7 @@ export type Database = {
           theme: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -198,6 +202,7 @@ export type Database = {
           ride_role: string
           seats: number
         }
+        ComputedFields: never
         Insert: {
           agree_ride_safety?: boolean
           attended?: boolean
@@ -264,6 +269,7 @@ export type Database = {
           option_id: string
           voter_key: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -305,6 +311,7 @@ export type Database = {
           voter_key: string
           wish_id: string
         }
+        ComputedFields: never
         Insert: {
           agree_ride_safety?: boolean
           contact?: string
@@ -374,6 +381,7 @@ export type Database = {
           status: string
           theme: string
         }
+        ComputedFields: never
         Insert: {
           conditions?: string
           contact?: string
@@ -434,6 +442,7 @@ export type Database = {
           theme: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           capacity?: number
           created_at?: string
@@ -518,6 +527,7 @@ export type Database = {
           revenue_band: string
           title_company: string
         }
+        ComputedFields: never
         Insert: {
           agree_chatham?: boolean
           agree_etiquette?: boolean
@@ -584,6 +594,7 @@ export type Database = {
           photo_path: string
           summary: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -620,6 +631,7 @@ export type Database = {
           reasons: string | null
           referrer: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -655,19 +667,20 @@ export type Database = {
       section_external_links: {
         Row: {
           is_published: boolean
-          links: Json
+          links: NonNullable<Json>
           slot_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           is_published?: boolean
-          links?: Json
+          links?: NonNullable<Json>
           slot_id: string
           updated_at?: string
         }
         Update: {
           is_published?: boolean
-          links?: Json
+          links?: NonNullable<Json>
           slot_id?: string
           updated_at?: string
         }
@@ -685,6 +698,7 @@ export type Database = {
           video_title: string
           video_url: string
         }
+        ComputedFields: never
         Insert: {
           file_name?: string
           file_path?: string
@@ -719,6 +733,7 @@ export type Database = {
           nickname: string
           teacher_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           course_id?: string | null
@@ -763,12 +778,14 @@ export type Database = {
           gallery_paths: string[]
           id: string
           is_published: boolean
+          line_id: string
           name: string
           photo_path: string
           regions: string[]
           summary: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           contact?: string
@@ -777,6 +794,7 @@ export type Database = {
           gallery_paths?: string[]
           id?: string
           is_published?: boolean
+          line_id?: string
           name: string
           photo_path?: string
           regions?: string[]
@@ -791,6 +809,7 @@ export type Database = {
           gallery_paths?: string[]
           id?: string
           is_published?: boolean
+          line_id?: string
           name?: string
           photo_path?: string
           regions?: string[]

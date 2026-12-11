@@ -3,6 +3,7 @@ import { z } from "zod";
 export const TEACHER_PHOTO_BUCKET = "teacher-photos";
 export const MAX_TEACHER_PHOTO_BYTES = 10 * 1024 * 1024;
 export const MAX_GALLERY = 30;
+export const PUBLIC_TEACHER_FIELDS = "id,name,title,category,summary,experience,regions,photo_path,gallery_paths";
 export const REGIONS = ["北部", "中部", "南部", "東部", "線上"] as const;
 export const photoPathRe = /^teachers\/[a-f0-9-]{36}\.(jpg|png|webp)$/;
 
@@ -15,11 +16,18 @@ const t = (max: number) => z.string().trim().max(max);
 export const teacherSchema = z.object({
   name: z.string().trim().min(1, "請填寫老師姓名").max(100),
   title: t(200), category: t(200), summary: t(2000), experience: t(10000), contact: t(300),
+  line_id: t(100).default(""),
   regions: z.array(z.enum(REGIONS)).max(REGIONS.length),
   photo_path: z.string().refine((p) => p === "" || photoPathRe.test(p)),
   gallery_paths: z.array(z.string().regex(photoPathRe)).max(MAX_GALLERY),
 });
 export type TeacherInput = z.infer<typeof teacherSchema>;
+
+/** LINE 好友頁：已安裝 LINE 的裝置可接續開啟 App。 */
+export function teacherLineLink(lineId: string) {
+  const id = lineId.trim();
+  return id ? `https://line.me/ti/p/~${encodeURIComponent(id)}` : "";
+}
 
 export const courseSchema = z.object({
   teacher_id: z.string().uuid().nullable(),

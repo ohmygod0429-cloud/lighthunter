@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { TeacherFields, emptyTeacher, field, glass } from "@/components/academy-ui";
 import { academyAdminAction, getAcademyAdmin } from "@/lib/academy.functions";
-import { REGIONS, courseSchema, studentKey, teacherSchema, type CourseInput, type TeacherInput } from "@/lib/academy";
+import { REGIONS, courseSchema, studentKey, teacherSchema, teacherLineLink, type CourseInput, type TeacherInput } from "@/lib/academy";
 import { getEnteredAdminPasscode } from "@/lib/admin-mode";
 
 export const Route = createFileRoute("/academy-admin")({
@@ -79,14 +79,16 @@ function AdminPage() {
               {t.photo_url ? <img src={t.photo_url} alt="" className="size-14 rounded-full object-cover" /> : <div className="size-14 rounded-full bg-muted" />}
               <div className="min-w-0 flex-1">
                 <p>{t.name} <span className="text-xs text-muted-foreground">{t.title}</span></p>
-                <p className="text-xs text-muted-foreground">{t.category}{t.contact && `｜聯絡：${t.contact}`}｜{new Date(t.created_at).toLocaleDateString("zh-TW")}</p>
+                <p className="text-xs text-muted-foreground">{t.category}｜{new Date(t.created_at).toLocaleDateString("zh-TW")}</p>
+                {t.contact && <p className="mt-1 break-all text-sm text-muted-foreground">聯絡電話（僅後台可見）：<a href={`tel:${t.contact}`} className="text-primary">{t.contact}</a></p>}
+                {t.line_id && <div className="mt-2 flex flex-wrap items-center gap-2 text-sm"><span className="break-all text-muted-foreground">LINE ID（僅後台可見）：{t.line_id}</span><Button asChild variant="outline" size="sm"><a href={teacherLineLink(t.line_id)} target="_blank" rel="noreferrer">LINE 加入好友（僅後台可見）</a></Button></div>}
               </div>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={t.is_published} onChange={(e) => run({ type: "setTeacherPublished", id: t.id, value: e.target.checked })} />公開</label>
               <Button variant="outline" size="sm" onClick={() => {
                 const previews: Record<string, string> = {};
                 if (t.photo_path) previews[t.photo_path] = t.photo_url;
                 t.gallery_paths.forEach((p, i) => { const u = t.gallery_urls[i]; if (u) previews[p] = u; });
-                setEditT({ id: t.id, pub: t.is_published, previews, v: { name: t.name, title: t.title, category: t.category, summary: t.summary, experience: t.experience, contact: t.contact, regions: t.regions as TeacherInput["regions"], photo_path: t.photo_path, gallery_paths: t.gallery_paths } });
+                setEditT({ id: t.id, pub: t.is_published, previews, v: { name: t.name, title: t.title, category: t.category, summary: t.summary, experience: t.experience, contact: t.contact, line_id: t.line_id, regions: t.regions as TeacherInput["regions"], photo_path: t.photo_path, gallery_paths: t.gallery_paths } });
               }}>編輯</Button>
               <Button variant="destructive" size="sm" onClick={() => confirmRun({ type: "deleteTeacher", id: t.id })}>刪除</Button>
             </div>

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { prepareTeacherPhoto, registerCourse, submitReview } from "@/lib/academy.functions";
-import { MAX_GALLERY, REGIONS, TEACHER_PHOTO_BUCKET, mapLink, seatsLeft, type TeacherInput } from "@/lib/academy";
+import { MAX_GALLERY, REGIONS, TEACHER_PHOTO_BUCKET, mapLink, seatsLeft, teacherLineLink, type TeacherInput } from "@/lib/academy";
 
 export const field = "w-full rounded-xl border border-border/70 bg-background/60 px-4 py-2.5 text-sm";
 export const glass = "glass-card rounded-2xl border border-border/60";
@@ -26,7 +26,7 @@ export function useTeacherUpload() {
   };
 }
 
-export const emptyTeacher: TeacherInput = { name: "", title: "", category: "", summary: "", experience: "", contact: "", regions: [], photo_path: "", gallery_paths: [] };
+export const emptyTeacher: TeacherInput = { name: "", title: "", category: "", summary: "", experience: "", contact: "", line_id: "", regions: [], photo_path: "", gallery_paths: [] };
 
 /** 師資資料表單（前台自助填寫與後台編輯共用）；previews 用於顯示既有照片 */
 export function TeacherFields({ value, onChange, previews = {} }: { value: TeacherInput; onChange: (v: TeacherInput) => void; previews?: Record<string, string> }) {
@@ -94,7 +94,15 @@ export function TeacherFields({ value, onChange, previews = {} }: { value: Teach
           )}
         </div>
       </div>
-      <Input className={field} placeholder="聯絡方式（僅後台可見）" value={value.contact} onChange={(e) => set("contact", e.target.value)} />
+      <div className="space-y-2">
+        <label htmlFor="teacher-contact" className="text-sm text-gold-soft">聯絡電話（僅後台可見）</label>
+        <Input id="teacher-contact" type="tel" className={field} placeholder="聯絡電話（僅後台可見）" value={value.contact} onChange={(e) => set("contact", e.target.value)} />
+      </div>
+      <div className="space-y-2">
+        <label htmlFor="teacher-line-id" className="text-sm text-gold-soft">LINE ID（僅後台可見）</label>
+        <Input id="teacher-line-id" className={field} placeholder="LINE ID（僅後台可見）" value={value.line_id} onChange={(e) => set("line_id", e.target.value)} />
+        {teacherLineLink(value.line_id) && <Button asChild variant="outline" size="sm"><a href={teacherLineLink(value.line_id)} target="_blank" rel="noreferrer">LINE 加入好友（僅後台可見）</a></Button>}
+      </div>
     </div>
   );
 }

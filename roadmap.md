@@ -7,3 +7,4 @@
 - [x] Tighten the selected membership application insert policy and verify public submission.
 - [x] Apply and verify the two selected storage restrictions and protected visitor file access.
 - [x] Restrict public section settings to published content and verify saved, cleared, and unpublished states.
+- [x] Add and verify private teacher phone and LINE ID fields with admin friend links.
